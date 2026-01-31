@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Management System">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Student Management System</h1>
+        </header>
+        
+        <main>
+            {% if mem %}
+            <section class="table-section">
+                <table id="customers">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Department</th>
+                            <th colspan="2" id="mid">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for x in mem %}
+                        <tr>
+                            <td data-label="Student ID">{{ x.s_id }}</td>
+                            <td data-label="Student Name">{{ x.s_name }}</td>
+                            <td data-label="Department">{{ x.s_dept }}</td>
+                            <td data-label="Actions">
+                                <a href="{% url 'delete_student' x.id %}" 
+                                   onclick="return confirm('Are you sure you want to delete this student?')">
+                                    <button id="del">Delete</button>
+                                </a>
+                            </td>
+                            <td data-label="Actions">
+                                <a href="{% url 'edit_student' x.id %}">
+                                    <button id="edit">Update</button>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+            {% else %}
+            <section class="empty-state">
+                <p>No students found. Click "Add Student" to get started!</p>
+            </section>
+            {% endif %}
+            
+            <section class="actions">
+                <a href="{% url 'create' %}" class="add-btn">
+                    <button id="new3">+ Add Student</button>
+                </a>
+            </section>
+        </main>
+    </div>
+    
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to table rows
+            const rows = document.querySelectorAll('#customers tbody tr');
+            rows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.cursor = 'pointer';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

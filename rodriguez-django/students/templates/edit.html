@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Edit Student Information">
+    <title>Edit Student - Student Management System</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="container1">
+        <header>
+            <h1>Edit Student Information</h1>
+            <p class="subtitle">Update the details for {{ student.s_name }}</p>
+        </header>
+        
+        <main>
+            <form action="{% url 'update_student' student.id %}" method="post" class="student-form">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="s_id">Student ID</label>
+                    <input type="text" id="s_id" name="s_id" value="{{ student.s_id }}" required 
+                           placeholder="Enter student ID (e.g., 2023001)"
+                           pattern="[0-9]+" title="Please enter numbers only">
+                </div>
+                
+                <div class="form-group">
+                    <label for="s_name">Full Name</label>
+                    <input type="text" id="s_name" name="s_name" value="{{ student.s_name }}" required 
+                           placeholder="Enter student's full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="s_dept">Department</label>
+                    <input type="text" id="s_dept" name="s_dept" value="{{ student.s_dept }}" required 
+                           placeholder="Enter department (e.g., Computer Science)">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" id="new" class="update-btn">
+                        <span class="btn-text">Update Student</span>
+                    </button>
+                    <a href="{% url 'home' %}" class="cancel-link">
+                        <button type="button" id="cancel">Cancel</button>
+                    </a>
+                </div>
+            </form>
+        </main>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('.student-form');
+            const submitBtn = document.querySelector('#new');
+            
+            form.addEventListener('submit', function(e) {
+                // Add loading state
+                submitBtn.innerHTML = '<span class="loading"></span> Updating...';
+                submitBtn.disabled = true;
+                
+                // Simulate loading (remove this in production)
+                setTimeout(() => {
+                    form.submit();
+                }, 500);
+            });
+            
+            // Add input validation feedback
+            const inputs = document.querySelectorAll('input[type="text"]');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    if (this.value.trim() === '') {
+                        this.style.borderColor = '#e74c3c';
+                    } else {
+                        this.style.borderColor = '#2ecc71';
+                    }
+                });
+                
+                input.addEventListener('focus', function() {
+                    this.style.borderColor = '#667eea';
+                });
+            });
+            
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                // ESC key to cancel
+                if (e.key === 'Escape') {
+                    window.location.href = '{% url "home" %}';
+                }
+                // Ctrl+Enter to submit
+                if (e.ctrlKey && e.key === 'Enter') {
+                    form.submit();
+                }
+            });
+        });
+    </script>
+    
+    <style>
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .cancel-link {
+            text-decoration: none;
+        }
+        
+        .update-btn {
+            min-width: 150px;
+        }
+        
+        .btn-text {
+            display: inline-block;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</body>
+</html>
